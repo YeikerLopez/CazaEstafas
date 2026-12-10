@@ -79,6 +79,8 @@ const state = { reports: new Map(), sort: 'recent', cat: null, country: null, q:
 const cards = new Map();           // id -> elemento de tarjeta (para no recrear imágenes)
 const mine = new Set();            // reportes publicados desde este navegador
 const voted = new Set(JSON.parse(localStorage.getItem('np_voted') || '[]'));
+const flagged = new Set(JSON.parse(localStorage.getItem('np_flagged') || '[]'));
+const HIDE_AT = 3; // marcas necesarias para ocultar un reporte
 const myCountry = detectCountry();
 const clientId = localStorage.getItem('np_id') || crypto.randomUUID();
 localStorage.setItem('np_id', clientId);
@@ -304,13 +306,9 @@ channel
     if (state.sort === 'top') renderFeed();
   })
   // Moderación: si se borra un reporte desde el dashboard, desaparece en vivo para todos
-  .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'reports' }, ({ old }) => {
-    if (!old?.id || !state.reports.has(old.id)) return;
-    state.reports.delete(old.id);
-    cards.delete(old.id);
-    if ($('#detail').dataset.id === old.id && $('#dlg-detail').open) $('#dlg-detail').close();
-    renderAll();
-  })
+  .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'reports' }, ({ old }) => removeReport(old?.id))
+  // Moderación por la comunidad: cuando un reporte llega a 3 marcas, se oculta en vivo para todos
+  .on('broadcast', { event: 'hide' }, ({ payload }) => removeReport(payload?.id))
   .on('presence', { event: 'sync' }, () => {
     const ps = channel.presenceState();
     const keys = Object.keys(ps);
@@ -364,6 +362,37 @@ function shareWhatsApp(id) {
   if (!r) return;
   window.open(`https://wa.me/?text=${encodeURIComponent(shareText(r))}`, '_blank', 'noopener');
 }
+// Quita un reporte de la pantalla (borrado desde el dashboard u ocultado por la comunidad)
+function removeReport(id) {
+  if (!id || !state.reports.has(id)) return;
+  state.reports.delete(id);
+  cards.delete(id);
+  if ($('#detail').dataset.id === id && $('#dlg-detail').open) $('#dlg-detail').close();
+  renderAll();
+}
+
+async function flagReport(id, btn) {
+  if (flagged.has(id)) return;
+  if (!confirm('¿Marcar este reporte como "no es una estafa" o contenido inapropiado? Con 3 marcas se oculta para todos.')) return;
+  btn.disabled = true;
+  const { data, error } = await sb.rpc('flag_report', { report_id: id });
+  if (error) {
+    btn.disabled = false;
+    toast(`⚠️ No se pudo marcar: ${esc(error.message)}`, 'alert');
+    return;
+  }
+  flagged.add(id);
+  localStorage.setItem('np_flagged', JSON.stringify([...flagged]));
+  btn.textContent = '🚩 Ya lo marcaste para revisión';
+  if (typeof data === 'number' && data >= HIDE_AT) {
+    channel.send({ type: 'broadcast', event: 'hide', payload: { id } });
+    removeReport(id);
+    toast('🧹 Ocultado: la comunidad lo marcó como no válido.', 'ok');
+  } else {
+    toast('🚩 Gracias. Si más personas lo marcan, se ocultará automáticamente.', 'ok');
+  }
+}
+
 async function copyLink(id) {
   const r = state.reports.get(id);
   if (!r) return;
@@ -399,7 +428,8 @@ async function openDetail(id) {
       <button class="metoo ${voted.has(r.id) ? 'on' : ''}" type="button" data-metoo><span>🙋 A mí también me llegó</span><b class="hits">${fmt(r.hits)}</b></button>
       <button class="btn wa" type="button" data-share>📲 Avisar por WhatsApp</button>
       <button class="btn" type="button" data-copy>🔗 Copiar enlace</button>
-    </div>`;
+    </div>
+    <button class="flag-btn" type="button" data-flag ${flagged.has(r.id) ? 'disabled' : ''}>${flagged.has(r.id) ? '🚩 Ya lo marcaste para revisión' : '🚩 No es una estafa o es inapropiado'}</button>`;
   const dlg = $('#dlg-detail');
   if (!dlg.open) dlg.showModal();
   history.replaceState(null, '', `?r=${r.id}`);
@@ -562,6 +592,7 @@ document.addEventListener('click', (e) => {
   if (t.matches('[data-metoo]') && id) { meToo(id); return; }
   if (t.matches('[data-share]') && id) { shareWhatsApp(id); return; }
   if (t.matches('[data-copy]') && id) { copyLink(id); return; }
+  if (t.matches('[data-flag]') && id) { flagReport(id, t); return; }
   if (t.matches('[data-open]') && id) { openDetail(id); return; }
   if (t.matches('[data-cat]')) {
     state.cat = state.cat === t.dataset.cat ? null : t.dataset.cat;
