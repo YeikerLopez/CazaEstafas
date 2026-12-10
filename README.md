@@ -1,10 +1,10 @@
-# 📡 NoPiques · Radar de estafas en vivo
+# 📡 CazaEstafas · Radar de estafas en vivo
 
 **¿Te llegó un SMS, WhatsApp o correo falso? Que nadie más pique.**
 
-NoPiques es un radar colaborativo y en tiempo real de estafas. Subes la captura del mensaje falso que te llegó, aparece al instante en la pantalla de todo el mundo y con un toque avisas a tu familia por WhatsApp.
+CazaEstafas es un radar colaborativo y en tiempo real de estafas. Subes la captura del mensaje falso que te llegó, aparece al instante en la pantalla de todo el mundo y con un toque avisas a tu familia por WhatsApp.
 
-Cada año se pierden más de un billón de dólares en estafas en todo el mundo, y las víctimas suelen ser nuestros padres y abuelos. Las estafas se propagan en oleadas: la misma plantilla ("Hola mamá, cambié de número", "Tu paquete está retenido", "Tu cuenta ha sido bloqueada") llega a miles de personas en pocas horas. NoPiques convierte a cada persona que la recibe en una alarma para los demás.
+Cada año se pierden más de un billón de dólares en estafas en todo el mundo, y las víctimas suelen ser nuestros padres y abuelos. Las estafas se propagan en oleadas: la misma plantilla ("Hola mamá, cambié de número", "Tu paquete está retenido", "Tu cuenta ha sido bloqueada") llega a miles de personas en pocas horas. CazaEstafas convierte a cada persona que la recibe en una alarma para los demás.
 
 ## Qué hace
 

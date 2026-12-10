@@ -349,7 +349,7 @@ function shareText(r) {
   const via = (CHANNELS[r.channel] || '').replace(/^\S+\s/, '');
   return `⚠️ ¡Ojo! Está circulando una estafa de ${c.label} por ${via}` +
     (r.sender ? ` desde ${r.sender}` : '') +
-    `. Ya les llegó a ${r.hits} persona${r.hits > 1 ? 's' : ''}. No respondas ni pulses enlaces. Míralo aquí: ${reportLink(r)}`;
+    `. Ya les llegó a ${r.hits} persona${r.hits > 1 ? 's' : ''}. No respondas ni pulses enlaces. Míralo en CazaEstafas: ${reportLink(r)}`;
 }
 function shareWhatsApp(id) {
   const r = state.reports.get(id);

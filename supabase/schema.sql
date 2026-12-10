@@ -1,4 +1,4 @@
--- NoPiques · Radar de estafas en vivo
+-- CazaEstafas · Radar de estafas en vivo
 -- Pega todo este archivo en Supabase -> SQL Editor -> Run (se puede ejecutar varias veces).
 
 -- 1) DATABASE: tabla de reportes ------------------------------------------
