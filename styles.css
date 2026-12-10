@@ -117,8 +117,8 @@ h1 span { color: var(--red); }
   position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
   border-radius: 50%; background: var(--c); box-shadow: 0 0 14px var(--c);
   border: 0; padding: 0; z-index: 2;
-  animation: appear .5s ease-out;
 }
+.blip.ping { animation: appear .5s ease-out; z-index: 3; }
 .blip:hover { outline: 2px solid white; }
 .blip.ping::after {
   content: ""; position: absolute; inset: -3px; border-radius: 50%;
