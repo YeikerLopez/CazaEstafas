@@ -547,6 +547,7 @@ document.addEventListener('click', (e) => {
   const id = holder?.dataset.id;
 
   if (t.matches('[data-close]')) { t.closest('dialog').close(); return; }
+  if (t.id === 'btn-qr') { openQR(); return; }
   if (t.matches('[data-report]') || t.id === 'btn-report') { openReport(); return; }
   if (t.matches('[data-report-prefill]')) { openReport(state.q.trim()); return; }
   if (t.matches('.blip')) { openDetail(t.dataset.id); return; }
@@ -568,6 +569,13 @@ document.addEventListener('click', (e) => {
     renderFeed();
   }
 });
+
+function openQR() {
+  const url = `${location.origin}${location.pathname}`;
+  $("#qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=8&data=${encodeURIComponent(url)}`;
+  $("#qr-url").textContent = url.replace(/^https?:\/\//, "");
+  $("#dlg-qr").showModal();
+}
 
 // Cerrar diálogos al hacer clic fuera
 document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));

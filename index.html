@@ -18,11 +18,26 @@
       <img src="favicon.svg" alt="" width="34" height="34">
       <span>Caza<b>Estafas</b></span>
     </a>
-    <div class="live-pill" id="live-pill" title="Personas mirando el radar ahora mismo">
-      <span class="dot"></span><b id="online">1</b>&nbsp;conectados ahora
-      <span id="online-flags" class="online-flags"></span>
+    <div class="top-right">
+      <button class="btn small qr-btn" id="btn-qr" type="button">📱 Úsalo en tu móvil</button>
+      <div class="live-pill" id="live-pill" title="Personas mirando el radar ahora mismo">
+        <span class="dot"></span><b id="online">1</b>&nbsp;conectados ahora
+        <span id="online-flags" class="online-flags"></span>
+      </div>
     </div>
   </header>
+
+  <dialog id="dlg-qr">
+    <div class="sheet qr-sheet">
+      <header class="sheet-head">
+        <h2>📱 Escanea y caza estafas</h2>
+        <button class="x" type="button" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <img id="qr-img" alt="Código QR para abrir CazaEstafas en el móvil" width="420" height="420">
+      <p class="qr-url" id="qr-url"></p>
+      <p class="muted">Abre la cámara, escanea el código y reporta el último mensaje falso que te llegó. Aparecerá aquí al instante.</p>
+    </div>
+  </dialog>
 
   <main>
     <section class="hero">
