@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NoPiques · Radar de estafas en vivo</title>
+  <meta name="description" content="¿Te llegó un SMS, WhatsApp o correo falso? Sube la captura y míralo en el radar en tiempo real. Descubre qué estafas circulan en tu país y avisa a tu familia antes de que piquen.">
+  <meta property="og:title" content="NoPiques · Radar de estafas en vivo">
+  <meta property="og:description" content="Sube la captura del mensaje falso que te llegó. Mira en tiempo real qué estafas circulan en el mundo y avisa a tu familia.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="NoPiques inicio">
+      <img src="favicon.svg" alt="" width="34" height="34">
+      <span>No<b>Piques</b></span>
+    </a>
+    <div class="live-pill" id="live-pill" title="Personas mirando el radar ahora mismo">
+      <span class="dot"></span><b id="online">1</b>&nbsp;conectados ahora
+      <span id="online-flags" class="online-flags"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot"></span> Radar de estafas en vivo · todo el mundo</p>
+        <h1>¿Te llegó un mensaje raro?<br><span>Que nadie más pique.</span></h1>
+        <p class="lead">Sube la captura del SMS, WhatsApp o correo falso. Aparece <b>al instante</b> en el radar de todos y avisas a tu familia con un toque.</p>
+        <div class="cta">
+          <button class="btn primary" id="btn-report" type="button">🚨 Reportar una estafa</button>
+          <a href="#buscar" class="btn ghost">🔎 ¿Es estafa? Compruébalo</a>
+        </div>
+        <div class="stats">
+          <div><b id="st-total">0</b><span>estafas reportadas</span></div>
+          <div><b id="st-hits">0</b><span>personas las recibieron</span></div>
+          <div><b id="st-countries">0</b><span>países</span></div>
+        </div>
+      </div>
+      <div class="radar-wrap">
+        <div class="radar" id="radar" aria-label="Radar con las últimas estafas reportadas">
+          <div class="ring" style="--i:12%"></div>
+          <div class="ring" style="--i:25%"></div>
+          <div class="ring" style="--i:38%"></div>
+          <div class="cross"></div>
+          <div class="sweep"></div>
+          <div id="blips"></div>
+          <div class="center"></div>
+        </div>
+        <p class="radar-caption" id="radar-caption">Escaneando el mundo…</p>
+      </div>
+    </section>
+
+    <section id="buscar" class="search">
+      <label for="q">🔎 ¿Te escribió este número, correo o enlace? Compruébalo antes de responder</label>
+      <div class="search-row">
+        <input id="q" type="search" autocomplete="off" placeholder="Pega un número, enlace o frase del mensaje">
+      </div>
+      <div id="search-result" class="search-result" aria-live="polite"></div>
+    </section>
+
+    <section class="board">
+      <aside class="side">
+        <h3>🔥 Lo que más circula</h3>
+        <div id="cat-bars" class="cat-bars"></div>
+        <h3>🌎 Por país</h3>
+        <div id="country-chips" class="chips"></div>
+      </aside>
+      <div class="feed-wrap">
+        <div class="feed-head">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-sort="recent" type="button">🔴 En vivo</button>
+            <button class="tab" data-sort="top" type="button">🔥 Más extendidas</button>
+          </div>
+          <div id="active-filter" class="active-filter"></div>
+        </div>
+        <div id="feed" class="feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Hecho en el Supabase Builder Day con Database + Storage + Realtime ·
+    <a href="https://github.com/YeikerLopez/nopiques" target="_blank" rel="noopener">Código abierto</a>
+  </footer>
+
+  <!-- Formulario de reporte -->
+  <dialog id="dlg-report">
+    <form id="form-report" method="dialog" class="sheet">
+      <header class="sheet-head">
+        <h2>🚨 Reportar una estafa</h2>
+        <button class="x" type="button" data-close aria-label="Cerrar">✕</button>
+      </header>
+
+      <div class="field">
+        <span class="lbl">1. Captura del mensaje <small>(o pégala con Ctrl+V)</small></span>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" hidden>
+          <span>📸 Toca para subir la captura</span>
+        </label>
+        <div class="editor" id="editor" hidden>
+          <p class="hint">✏️ Arrastra sobre la imagen para <b>tapar tus datos personales</b> antes de publicar</p>
+          <canvas id="canvas"></canvas>
+          <div class="editor-actions">
+            <button type="button" class="btn small" id="btn-undo">↩️ Deshacer</button>
+            <button type="button" class="btn small" id="btn-remove">🗑️ Quitar imagen</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="message">2. ¿Qué decía? <small>(opcional si subiste captura)</small></label>
+        <textarea id="message" maxlength="1000" rows="3" placeholder="Ej: Hola mamá, se me rompió el móvil, este es mi número nuevo…"></textarea>
+      </div>
+
+      <div class="field">
+        <span class="lbl">3. ¿Por dónde te llegó?</span>
+        <div class="pick" id="pick-channel"></div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">4. ¿De qué tipo es?</span>
+        <div class="pick" id="pick-category"></div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="sender">Número, correo o enlace del estafador</label>
+          <input id="sender" maxlength="200" placeholder="+52 55 1234 5678 · bit.ly/…">
+        </div>
+        <div class="field">
+          <label class="lbl" for="country">País</label>
+          <select id="country"></select>
+        </div>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="btn primary wide" id="btn-submit" type="submit">📡 Publicar en el radar</button>
+    </form>
+  </dialog>
+
+  <!-- Detalle de un reporte -->
+  <dialog id="dlg-detail"><div class="sheet" id="detail"></div></dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
