@@ -125,7 +125,7 @@ function buildCard(r) {
       ${r.sender ? `<code class="sender">${esc(r.sender)}</code>` : ''}
     </div>
     <footer class="card-actions">
-      <button class="metoo ${voted.has(r.id) ? 'on' : ''}" type="button" data-metoo title="Marca si también te llegó"><span>🙋 A mí también</span><b class="hits">${fmt(r.hits)}</b></button>
+      <button class="metoo ${voted.has(r.id) ? 'on' : ''}" type="button" data-metoo title="Marca si a ti también te llegó"><span>🙋 Me llegó</span><b class="hits">${fmt(r.hits)}</b></button>
       <button class="share" type="button" data-share title="Avisar a tu familia por WhatsApp">📲 Avisar</button>
     </footer>`;
   return el;
@@ -302,6 +302,14 @@ channel
     renderRadar(r.id);
     renderSearch();
     if (state.sort === 'top') renderFeed();
+  })
+  // Moderación: si se borra un reporte desde el dashboard, desaparece en vivo para todos
+  .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'reports' }, ({ old }) => {
+    if (!old?.id || !state.reports.has(old.id)) return;
+    state.reports.delete(old.id);
+    cards.delete(old.id);
+    if ($('#detail').dataset.id === old.id && $('#dlg-detail').open) $('#dlg-detail').close();
+    renderAll();
   })
   .on('presence', { event: 'sync' }, () => {
     const ps = channel.presenceState();

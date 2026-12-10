@@ -174,7 +174,7 @@ h1 span { color: var(--red); }
 .tab.active { background: var(--panel-2); color: var(--text); }
 .active-filter { display: flex; gap: 6px; flex-wrap: wrap; }
 
-.feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
 .card {
   display: flex; flex-direction: column; gap: 10px;
   background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--cat);
@@ -201,9 +201,11 @@ h1 span { color: var(--red); }
 .sender { background: rgba(255, 59, 92, .12); color: #ffb3c0; padding: 2px 8px; border-radius: 6px; word-break: break-all; }
 .card-actions { display: flex; gap: 8px; margin-top: auto; }
 .metoo {
-  flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); font-weight: 600; font-size: .9rem;
+  flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); font-weight: 600; font-size: .9rem;
+  white-space: nowrap;
 }
+.metoo span { overflow: hidden; text-overflow: ellipsis; }
 .metoo b { font-variant-numeric: tabular-nums; background: var(--bg); padding: 1px 8px; border-radius: 999px; }
 .metoo.on { border-color: var(--amber); background: rgba(255, 183, 3, .12); }
 .metoo.pop b { animation: bump .5s ease; }
@@ -254,7 +256,7 @@ dialog::backdrop { background: rgba(2, 4, 10, .7); backdrop-filter: blur(4px); }
 .form-error:empty { display: none; }
 .form-error { margin: 0; color: #ff8fa3; font-weight: 600; }
 
-.detail-img { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+.detail-img { width: 100%; min-height: 180px; border-radius: 12px; border: 1px solid var(--line); background: #000 radial-gradient(circle, rgba(43,255,136,.15), transparent 60%); }
 .detail-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .9rem; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .detail-actions .metoo { flex: 1 1 100%; padding: 12px 14px; font-size: 1rem; }
